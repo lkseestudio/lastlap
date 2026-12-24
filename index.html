@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>빗속의 마지막 한 바퀴, 직접 몰아 보세요 | LKSEE</title>
+<meta name="description" content="폭우 속 레이스 영상을 그대로 직접 몰아 봅니다. 카메라도, 날씨도, 광고판도 바꿀 수 있습니다. 설치 없이 브라우저에서 바로 열립니다.">
+<link rel="canonical" href="https://lkseestudio.github.io/lastlap/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="LKSEE">
+<meta property="og:title" content="빗속의 마지막 한 바퀴, 직접 몰아 보세요"><meta property="og:description" content="보던 레이스 영상을 그대로 직접 몰아 봅니다. 설치 없이 브라우저에서 바로.">
+<meta property="og:url" content="https://lkseestudio.github.io/lastlap/"><meta property="og:image" content="https://lkseestudio.github.io/lastlap/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="비 내리는 밤, 결승선을 향해 나란히 달리는 주황색과 파란색 경주차"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0F1E"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="touch.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link id="font" rel="stylesheet" media="print" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="app.css"><link rel="modulepreload" href="app.js">
+</head>
+<body data-mode="load">
+<canvas id="view" aria-label="비 내리는 밤의 서킷을 달리는 두 대의 경주차"></canvas>
+<div class="shade" aria-hidden="true"></div>
+
+<header>
+  <a class="logo" href="https://www.lksee.com/" aria-label="LKSEE 홈페이지"><img src="logo.svg" alt="LKSEE" width="198" height="50"></a>
+  <div class="tools">
+    <button id="seat" class="round only-drive" aria-label="운전석에서 보기" data-en-label="Cockpit view"><svg viewBox="0 0 24 24"><path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h2.6l1.5-2.2h5.8L16.4 7H19a1.5 1.5 0 0 1 1.5 1.5v8.7a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/><circle cx="12" cy="12.6" r="3.3"/></svg></button>
+    <button id="again" class="round only-drive" aria-label="처음부터 다시" data-en-label="Start again"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.6h4.6"/></svg></button>
+    <button id="sound" class="round" aria-pressed="true" aria-label="소리" data-en-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.6L12 18.6V5.4L7.6 9.5z"/><path class="on" d="M15.4 9a4.2 4.2 0 0 1 0 6M17.9 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="m15.6 9.6 5 4.8m0-4.8-5 4.8"/></svg></button>
+    <button id="leave" class="round not-home" aria-label="처음 화면으로" data-en-label="Back to the start"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="panel">
+    <h1 data-en="The last lap in the rain.&lt;br&gt;Drive it yourself.">빗속의 마지막 한 바퀴,<br>직접 몰아 보세요</h1>
+    <p class="lead" data-en="The film you watched becomes a game. &lt;br&gt;Your own device is drawing the picture behind these words.">보던 레이스 영상이 그대로 게임이 됩니다. <br>뒤에 보이는 화면도 지금 이 기기가 그리고 있습니다.</p>
+    <div class="row"><button id="drive" class="main" disabled><span class="ready" data-en="Drive">직접 몰기</span><span class="wait"><span data-en="Loading">불러오는 중</span> <i id="pc">0</i>%</span></button><button id="watch" class="ghost" disabled data-en="Change the camera">카메라 바꿔 보기</button></div>
+    <p class="by"><a href="https://youtu.be/tWfXAqUwhAI" target="_blank" rel="noopener" data-en="Watch the film">원본 영상 보기</a><a href="https://www.lksee.com/" target="_blank" rel="noopener" data-en="Made by LKSEE">만든 곳 LKSEE</a><span data-en="Made with Claude Opus 5.6">Claude Opus 5.6으로 제작</span><a id="lang" href="?lang=en">English</a></p>
+  </section>
+
+  <section id="hud" aria-hidden="true">
+    <div class="gap"><b id="place">2위</b><span id="gap">+0.479</span></div>
+    <div class="way"><i id="wa"></i><i id="wb"></i></div>
+    <div id="mark"><b data-en="yorong">요롱</b></div>
+    <p id="tip"></p>
+    <div class="dash"><div class="lamps" id="lamps"></div><div class="speed"><b id="kmh">0</b><small>km/h</small></div><div class="gear"><b id="gear">7</b><small data-en="gear">단</small></div><div class="tank"><i id="tank"></i><small data-en="Boost">부스트</small></div></div>
+  </section>
+  <button id="boost" class="only-touch" aria-label="부스트" data-en="Boost" data-en-label="Boost">부스트</button>
+  <div id="how" class="only-drive"><p class="keys" data-en="&lt;kbd&gt;←&lt;/kbd&gt;&lt;kbd&gt;→&lt;/kbd&gt; steer&lt;kbd class=wide&gt;Space&lt;/kbd&gt; boost"><kbd>←</kbd><kbd>→</kbd> 방향<kbd class="wide">Space</kbd> 부스트</p><p class="fingers" data-en="Slide left and right to steer,&lt;br&gt;hold the button for boost">화면을 좌우로 밀어 방향을 잡고<br>오른쪽 아래 버튼으로 부스트</p></div>
+
+  <section id="end" class="panel" role="dialog" aria-live="polite" aria-labelledby="word">
+    <h2 id="word"></h2><p id="why" class="lead"></p>
+    <div class="row"><button id="retry" class="main" data-en="Race again">다시 몰기</button><button id="replay" class="ghost" data-en="Watch the replay">중계로 다시 보기</button><button id="share" class="ghost" data-en="Share">자랑하기</button></div>
+    <p class="by"><a href="https://youtu.be/tWfXAqUwhAI" target="_blank" rel="noopener" data-en="Watch the film">원본 영상 보기</a><a href="https://www.lksee.com/" target="_blank" rel="noopener" data-en="Want this for your brand?">우리 브랜드로 만들고 싶다면</a></p>
+  </section>
+
+  <section id="desk" aria-label="카메라 바꿔 보기">
+    <div class="line"><button id="play" class="round" aria-label="멈춤" data-en-label="Pause"><svg viewBox="0 0 24 24"><path class="pause" d="M8.5 5.5v13M15.5 5.5v13"/><path class="go" d="M8 5.2v13.6L19 12z"/></svg></button><input id="time" type="range" min="0" max="30" step="0.01" value="0" aria-label="시간" data-en-label="Time"><button id="slow" class="chip" aria-pressed="false" data-en="Slow">느리게</button></div>
+    <div class="line wrap"><div class="seg" id="cams" role="group" aria-label="카메라"><button data-cam="film" aria-pressed="true" data-en="TV">중계</button><button data-cam="sky" data-en="Sky">하늘</button><button data-cam="cockpit" data-en="Cockpit">운전석</button><button data-cam="chase" data-en="Chase">추격</button><button data-cam="orbit" data-en="Free">자유</button></div><button id="rain" class="chip" aria-pressed="true" data-en="Rain">비</button><input id="name" type="text" maxlength="14" placeholder="광고판에 이름 걸기" aria-label="광고판에 걸 이름" data-en-label="Your name on the boards" autocomplete="off" enterkeyhint="done"></div>
+  </section>
+  <button id="drive2" class="main only-watch" data-en="Drive">직접 몰기</button>
+</main>
+<p id="toast" role="status"></p>
+<noscript><p class="stop">이 페이지는 자바스크립트로 그림을 그립니다. 켜고 다시 열어 주세요. <a href="https://youtu.be/tWfXAqUwhAI">원본 영상은 여기에서 볼 수 있습니다.</a></p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
