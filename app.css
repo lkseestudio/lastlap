@@ -43,7 +43,7 @@ kbd { display: inline-grid; place-items: center; min-width: 1.9em; height: 1.9em
 .stop { position: absolute; z-index: 20; inset: 0; display: grid; place-content: center; text-align: center; padding: 32px; background: #0A0F1E; font-size: 19px; }
 
 @media (max-width: 720px) {
-  .row { gap: 10px; margin-top: 22px; } .main, .ghost { min-height: 56px; font-size: 18px; padding: 0 24px; } #home .main, #home .ghost { flex: 1 1 44%; min-width: 0; padding: 0 12px; } #end .main { flex: 1 1 100%; } #end .ghost { flex: 1; padding: 0 10px; } .by { margin-top: 16px; gap: 0 18px; font-size: 14px; } .lead br { display: none; }
+  .row { gap: 10px; margin-top: 22px; } .main, .ghost { min-height: 56px; font-size: 18px; padding: 0 24px; } #home .main, #home .ghost { flex: 1 1 44%; min-width: max-content; padding: 0 12px; } #end .main { flex: 1 1 100%; } #end .ghost { flex: 1; padding: 0 10px; } .by { margin-top: 16px; gap: 0 18px; font-size: 14px; } .lead br { display: none; }
   .gap { top: calc(var(--t) + 58px); } .way { top: calc(var(--t) + 118px); width: 72vw; margin-left: -36vw; } #tip { top: calc(var(--t) + 140px); }
   .dash { left: var(--l); right: auto; justify-content: start; column-gap: 14px; } .lamps { justify-content: start; gap: 5px; } .lamps i { width: 7px; height: 7px; } .speed b { min-width: 0; text-align: left; } .tank { width: 44vw; }
   #desk { padding: 12px; border-radius: 22px; } .line.wrap { flex-wrap: wrap; gap: 8px; } .seg { width: 100%; gap: 5px; } .seg button { flex: 1; padding: 0 4px; font-size: 15px; min-height: 44px; } #name { min-width: 0; } #drive2 { right: calc(var(--r) + 112px); padding: 0 18px; } .chip { padding: 0 15px; font-size: 15px; }
