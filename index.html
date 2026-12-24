@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://lkseestudio.github.io/lastlap/"><meta property="og:image" content="https://lkseestudio.github.io/lastlap/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="비 내리는 밤, 결승선을 향해 나란히 달리는 주황색과 파란색 경주차"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A0F1E"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="touch.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link id="font" rel="stylesheet" media="print" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="app.css"><link rel="modulepreload" href="app.js">
+<link rel="stylesheet" href="app.css?v=765ebec9"><link rel="modulepreload" href="app.js?v=e80075ab">
 </head>
 <body data-mode="load">
 <canvas id="view" aria-label="비 내리는 밤의 서킷을 달리는 두 대의 경주차"></canvas>
@@ -47,7 +47,7 @@
 
   <section id="end" class="panel" role="dialog" aria-live="polite" aria-labelledby="word">
     <h2 id="word"></h2><p id="why" class="lead"></p>
-    <div class="row"><button id="retry" class="main" data-en="Race again">다시 몰기</button><button id="replay" class="ghost" data-en="Watch the replay">중계로 다시 보기</button><button id="share" class="ghost" data-en="Share">자랑하기</button></div>
+    <div class="row"><button id="retry" class="main" data-en="Race again">다시 몰기</button><button id="replay" class="ghost" data-en="&lt;span class=more&gt;Watch the replay&lt;/span&gt;&lt;span class=less&gt;Replay&lt;/span&gt;"><span class="more">중계로 다시 보기</span><span class="less">다시 보기</span></button><button id="keep" class="ghost" hidden data-en="Save video">영상 저장</button><button id="share" class="ghost" data-en="Share">자랑하기</button></div>
     <p class="by"><a href="https://youtu.be/tWfXAqUwhAI" target="_blank" rel="noopener" data-en="Watch the film">원본 영상 보기</a><a href="https://www.lksee.com/" target="_blank" rel="noopener" data-en="Want this for your brand?">우리 브랜드로 만들고 싶다면</a></p>
   </section>
 
@@ -55,10 +55,20 @@
     <div class="line"><button id="play" class="round" aria-label="멈춤" data-en-label="Pause"><svg viewBox="0 0 24 24"><path class="pause" d="M8.5 5.5v13M15.5 5.5v13"/><path class="go" d="M8 5.2v13.6L19 12z"/></svg></button><input id="time" type="range" min="0" max="30" step="0.01" value="0" aria-label="시간" data-en-label="Time"><button id="slow" class="chip" aria-pressed="false" data-en="Slow">느리게</button></div>
     <div class="line wrap"><div class="seg" id="cams" role="group" aria-label="카메라"><button data-cam="film" aria-pressed="true" data-en="TV">중계</button><button data-cam="sky" data-en="Sky">하늘</button><button data-cam="cockpit" data-en="Cockpit">운전석</button><button data-cam="chase" data-en="Chase">추격</button><button data-cam="orbit" data-en="Free">자유</button></div><button id="rain" class="chip" aria-pressed="true" data-en="Rain">비</button><input id="name" type="text" maxlength="14" placeholder="광고판에 이름 걸기" aria-label="광고판에 걸 이름" data-en-label="Your name on the boards" autocomplete="off" enterkeyhint="done"></div>
   </section>
-  <button id="drive2" class="main only-watch" data-en="Drive">직접 몰기</button>
+  <div class="acts only-watch"><button id="keep2" class="ghost" hidden aria-label="영상 저장" data-en-label="Save video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.6-4.4L12 15.2l4.6-4.6M5 19.6h14"/></svg><span data-en="Save video">영상 저장</span></button><button id="drive2" class="main" data-en="Drive">직접 몰기</button></div>
+
+  <section id="make" role="dialog" aria-labelledby="mk">
+    <div class="frame"><div><canvas id="film"></canvas><video id="clip" playsinline controls loop></video></div></div>
+    <div class="side">
+      <h2 id="mk" aria-live="polite"></h2><p id="mkp"></p>
+      <div class="made"><div id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="진행" data-en-label="Progress"><i></i></div><p id="left"></p></div>
+      <div class="row"><button id="take" class="main"></button><button id="send" class="ghost" data-en="Share">공유하기</button><button id="redo" class="main" data-en="Try again">다시 만들기</button><a id="out" class="main" data-en="Open in Chrome">크롬에서 열기</a><button id="undo" class="ghost" data-en="Cancel">취소</button></div>
+      <div class="seg" id="shape" role="group" aria-label="화면 모양" data-en-label="Shape of the picture"><button data-shape="tall" data-en="Upright">세로 영상</button><button data-shape="wide" data-en="Wide">가로 영상</button></div>
+    </div>
+  </section>
 </main>
 <p id="toast" role="status"></p>
 <noscript><p class="stop">이 페이지는 자바스크립트로 그림을 그립니다. 켜고 다시 열어 주세요. <a href="https://youtu.be/tWfXAqUwhAI">원본 영상은 여기에서 볼 수 있습니다.</a></p></noscript>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=e80075ab"></script>
 </body>
 </html>
